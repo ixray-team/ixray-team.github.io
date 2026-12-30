@@ -1,6 +1,6 @@
 {
   "title": "Download IX-Ray",
-  "lead": "A modern engine for S.T.A.L.K.E.R.: Call of Pripyat. Choose what you need.",
+  "lead": "A modern engine for the S.T.A.L.K.E.R. trilogy. Choose your game and build.",
   "released": "Latest release: {version}, {date}",
   "error": "Couldn't load the release details. You can download the files on GitHub.",
   "download": "Download",
@@ -9,10 +9,18 @@
   "includes": "Includes:",
   "version": "Version {version}",
   "releasePage": "https://github.com/ixray-team/ixray-1.6-stcop/releases/latest",
+  "games": {
+    "label": "Game",
+    "items": [
+      { "id": "soc", "title": "Shadow of Chernobyl" },
+      { "id": "cs", "title": "Clear Sky" },
+      { "id": "cop", "title": "Call of Pripyat" }
+    ]
+  },
   "editions": {
     "game": {
       "title": "For playing",
-      "description": "Play Call of Pripyat on the IX-Ray engine.",
+      "description": "A clean version for releasing your projects and comfortably replaying the original trilogy.",
       "includes": [
         "The IX-Ray engine",
         "A set of base resources the engine needs to run"
@@ -20,7 +28,7 @@
     },
     "developer": {
       "title": "For mod development",
-      "description": "Write and debug mods: the engine with debug information.",
+      "description": "For comfortable mod development.",
       "includes": [
         "Everything in the build for playing",
         "Debugging tools",
@@ -49,7 +57,7 @@
     "steps": [
       {
         "title": "Install the game",
-        "text": "IX-Ray is an engine, not the full game. You need a licensed copy of Call of Pripyat."
+        "text": "IX-Ray is an engine, not the full game. You need a licensed copy of {game}."
       },
       {
         "title": "Extract IX-Ray",
@@ -61,7 +69,7 @@
     "title": "Other downloads",
     "editors": {
       "title": "Editors",
-      "description": "Level, model, particle and shader editors, bundled with the engine."
+      "description": "Level, model, particle and shader editors, bundled with the engine. Build for {game}."
     },
     "utilities": {
       "title": "Utilities",
@@ -104,5 +112,5 @@
       "other": "Resources and dependencies"
     }
   },
-  "article": "Release overview"
+  "article": "Version 1.3 overview"
 }

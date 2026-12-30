@@ -43,6 +43,12 @@ const copy = computed(() => (isEnglish.value ? enCopy : ruCopy))
 const release = ref<GithubRelease | null>(null)
 const failed = ref(false)
 const linuxOpen = ref(false)
+const gameId = ref('cop')
+
+const gameTitle = computed(
+  () => copy.value.games.items.find(({ id }) => id === gameId.value)?.title ?? ''
+)
+const withGame = (text: string) => text.replace('{game}', gameTitle.value)
 
 onMounted(async () => {
   try {
@@ -66,6 +72,9 @@ const findAsset = (...keywords: string[]) =>
 const findBuild = (...keywords: string[]) =>
   findAsset(...keywords, 'release') ?? findAsset(...keywords, 'mixed')
 
+// Сборки под конкретную игру заканчиваются на -cop.zip, -cs.zip или -soc.zip.
+const findGameAsset = (...keywords: string[]) => findAsset(...keywords, `-${gameId.value}.`)
+
 const formatSize = (bytes: number) =>
   new Intl.NumberFormat(locale.value, { maximumFractionDigits: 0 }).format(bytes / 1024 ** 2) +
   (isEnglish.value ? '\u00a0MB' : '\u00a0МБ')
@@ -87,8 +96,8 @@ const status = computed(() => {
 const editions = computed(() => {
   const { game, developer } = copy.value.editions
   return [
-    { ...game, icon: icons.game, file: findAsset('engine', 'game') },
-    { ...developer, icon: icons.developer, file: findAsset('engine', 'develop') },
+    { ...game, icon: icons.game, file: findGameAsset('-engine-', '-game-') },
+    { ...developer, icon: icons.developer, file: findGameAsset('-engine-', '-develop-') },
   ]
 })
 
@@ -99,7 +108,7 @@ const tools = computed(() => {
       ...editors,
       linux: null,
       icon: icons.editors,
-      file: findAsset('editors', '-cop') ?? findBuild('editors', '-bin'),
+      file: findGameAsset('-editors-'),
       libraries: findBuild('editors', '-lib'),
     },
     {
@@ -142,6 +151,16 @@ const fileGroups = computed(() => {
     </header>
 
     <section>
+      <fieldset class="dl-games">
+        <legend>{{ copy.games.label }}</legend>
+        <label v-for="item in copy.games.items" :key="item.id">
+          <input v-model="gameId" type="radio" name="dl-game" :value="item.id" />
+          <span>
+            <img :src="withBase(`/games/${item.id}.png`)" alt="" width="28" height="28" />
+            {{ item.title }}
+          </span>
+        </label>
+      </fieldset>
       <div class="dl-editions">
         <article v-for="item in editions" :key="item.title" class="dl-card dl-edition">
           <div class="dl-edition__top">
@@ -187,7 +206,7 @@ const fileGroups = computed(() => {
         <li v-for="(step, index) in copy.install.steps" :key="step.title" class="dl-card">
           <span class="dl-step">{{ copy.install.step.replace('{n}', String(index + 1)) }}</span>
           <h3>{{ step.title }}</h3>
-          <p>{{ step.text }}</p>
+          <p>{{ withGame(step.text) }}</p>
         </li>
       </ol>
     </section>
@@ -218,7 +237,7 @@ const fileGroups = computed(() => {
                 <svg class="dl-chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg>
               </button>
             </div>
-            <p>{{ item.description }}</p>
+            <p>{{ withGame(item.description) }}</p>
           </div>
           <div class="dl-tool__actions">
             <a
@@ -352,6 +371,61 @@ const fileGroups = computed(() => {
   stroke-width: 1.6;
   stroke-linecap: round;
   stroke-linejoin: round;
+}
+
+.dl-games {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  margin: 0 0 24px;
+  padding: 0;
+  border: 0;
+}
+
+.dl-games legend {
+  margin: 0 auto 8px;
+  font-size: 14px;
+  color: var(--vp-c-text-2);
+}
+
+.dl-games label {
+  position: relative;
+  cursor: pointer;
+}
+
+.dl-games input {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.dl-games span {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 18px 8px 12px;
+  border: 1px solid var(--vp-c-divider);
+  border-radius: 8px;
+  font-size: 15px;
+  font-weight: 500;
+  transition: border-color 0.2s, background-color 0.2s;
+}
+
+.dl-games label:hover span {
+  border-color: var(--vp-c-brand-1);
+}
+
+.dl-games input:checked + span {
+  border-color: var(--vp-c-brand-1);
+  color: var(--vp-c-brand-1);
+  background: var(--vp-c-brand-soft);
+}
+
+.dl-games input:focus-visible + span {
+  outline: 2px solid var(--vp-c-brand-1);
+  outline-offset: 3px;
 }
 
 .dl-editions,

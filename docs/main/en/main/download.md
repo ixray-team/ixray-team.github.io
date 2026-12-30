@@ -21,7 +21,7 @@ There are two ways to download IX-Ray platform modules (engine, editors, utiliti
 
 ![Releases tab in the repository](https://github.com/user-attachments/assets/0797277d-6518-4f3d-b335-8ba57e2beae9)
 
-3.  You will go to the page with the latest stable release. Here you can select **`game`** (game) or **`develop`** (for developers, includes editors) build depending on your needs.
+3.  You will go to the page with the latest stable release. Here you can select **`game`** (game) or **`develop`** (for developers) build depending on your needs. Since version 1.4, builds are released separately for each game, shown at the end of the file name: **`cop`** for Call of Pripyat, **`cs`** for Clear Sky, **`soc`** for Shadow of Chernobyl. The editors come in separate **`editors`** archives.
 
 ![Release page with build selection](https://github.com/user-attachments/assets/a96c10e5-55c8-4816-a64f-53b749bc136f)
 

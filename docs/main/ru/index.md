@@ -30,7 +30,7 @@ features:
   - title: SDK
     details: Полный набор инструментов, включая компиляторы, редакторы, различные утилиты и плагины
   - title: Platforms
-    details: Расширенная поддержка мультиплеера, CoC, OMP и Clear Sky
+    details: Расширенная поддержка мультиплеера, CoC, OMP, Shadow of Chernobyl, Clear Sky и Call of Pripyat
 ---
 
 <script setup>

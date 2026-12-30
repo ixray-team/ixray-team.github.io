@@ -30,7 +30,7 @@ features:
   - title: SDK
     details: Complete set of tools
   - title: Platforms
-    details: Extended support for multiplayer, CoC, OMP and Clear Sky
+    details: Extended support for multiplayer, CoC, OMP, Shadow of Chernobyl, Clear Sky and Call of Pripyat
 ---
 
 <script setup>
