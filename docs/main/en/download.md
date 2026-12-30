@@ -1,15 +1,10 @@
 ---
-# https://vitepress.dev/reference/default-theme-home-page
-layout: home
-
-hero:
-  name: "IX-Ray Platform"
+layout: page
+sidebar: false
+title: Download
 ---
 <script setup>
-import Download from '../../../components/Download.vue';
-import VkArticleWidget from '../../../components/VkArticleWidget.vue';
+import Download from '../../../components/Download.vue'
 </script>
 
 <Download />
-
-<VkArticleWidget />
