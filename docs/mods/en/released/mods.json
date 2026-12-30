@@ -8,6 +8,22 @@
   },
   "mods": [
     {
+      "id": "somnambula",
+      "title": "Somnambula",
+      "description": "A story mod about Motor, a stalker who has started sleepwalking. Four hidden pages of Bagor's diary open an investigation that leads from Zaton to Jupiter and Pripyat. Several paths through the story and three endings. Made with the help of AI.",
+      "author": "Моторист",
+      "link": "https://ap-pro.ru/forums/topic/16204-somnambula/",
+      "image": "https://ap-pro.ru/uploads/monthly_2026_12/1198355599_(1).thumb.png.c88484692c01ad840ddc10580bdcb495.png"
+    },
+    {
+      "id": "script_ny2027",
+      "title": "Who Stole the Holiday? 2",
+      "description": "A direct sequel to the New Year adventure, set one year later, on New Year's Eve once again. Plenty of mini-games, easter eggs and references, with 2–3 hours of playtime.",
+      "author": "ScR1pt",
+      "link": "https://ap-pro.ru/forums/topic/16188-kto-ukral-prazdnik-2/",
+      "image": "https://myimgs.org/storage/images/113021/magnific_s-t-a-l-k-e-r-girl_rgBsXi9xtc.png"
+    },
+    {
       "id": "sgm_revive",
       "title": "SGM 2.2.1 REVIVE (Open Beta)",
       "description": "A port of the legendary Sigerous Mod 2.2 to the IX-Ray engine with numerous improvements and fixes: reworked balance, economy, quests and interface, PBR rendering and support for optional addons.",
@@ -124,7 +140,7 @@
       "id": "obj№32",
       "title": "Object No. 32: The Abyss. Prologue",
       "description": "You are an ordinary employee of the Agroprom Research Institute. Your job is to do your work and stay alive while doing it.",
-      "author": "It's boomer",
+      "author": "Владос2012",
       "link": "https://ap-pro.ru/forums/topic/15659-obaekt-%E2%84%9632-bezdna-prolog",
       "image": "https://raw.githubusercontent.com/ixray-team/ixray-artwork/refs/heads/default/res/Site_media/obj32.png"
     },

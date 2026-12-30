@@ -8,6 +8,22 @@
   },
   "mods": [
     {
+      "id": "somnambula",
+      "title": "Сомнамбула",
+      "description": "Сюжетный мод о сталкере Моторе, который начал ходить во сне. Четыре спрятанные страницы дневника Багора дают начало расследованию, которое ведёт с Затона на Юпитер и в Припять. Несколько путей прохождения и три концовки. Мод создан с помощью нейросети.",
+      "author": "Моторист",
+      "link": "https://ap-pro.ru/forums/topic/16204-somnambula/",
+      "image": "https://ap-pro.ru/uploads/monthly_2026_12/1198355599_(1).thumb.png.c88484692c01ad840ddc10580bdcb495.png"
+    },
+    {
+      "id": "script_ny2027",
+      "title": "Кто Украл Праздник? 2",
+      "description": "Прямое продолжение новогоднего приключения: события происходят год спустя, снова под Новый год. Много мини-игр, пасхалок и отсылок, прохождение займёт 2–3 часа.",
+      "author": "ScR1pt",
+      "link": "https://ap-pro.ru/forums/topic/16188-kto-ukral-prazdnik-2/",
+      "image": "https://myimgs.org/storage/images/113021/magnific_s-t-a-l-k-e-r-girl_rgBsXi9xtc.png"
+    },
+    {
       "id": "sgm_revive",
       "title": "SGM 2.2.1 REVIVE (ОБТ)",
       "description": "Порт легендарной модификации Sigerous Mod 2.2 на движок IX-Ray с многочисленными доработками и исправлениями: переработанные баланс, экономика, задания и интерфейс, PBR-рендеринг и поддержка подключаемых аддонов.",
@@ -124,7 +140,7 @@
       "id": "obj№32",
       "title": "Объект №32. Бездна. Пролог",
       "description": "Вы - обычный работник НИИ «Агропром». Ваша задача - делать свою работу и при этом остаться в живых.",
-      "author": "It's boomer",
+      "author": "Владос2012",
       "link": "https://ap-pro.ru/forums/topic/15659-obaekt-%E2%84%9632-bezdna-prolog",
       "image": "https://raw.githubusercontent.com/ixray-team/ixray-artwork/refs/heads/default/res/Site_media/obj32.png"
     },

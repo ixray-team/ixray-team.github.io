@@ -1,7 +1,96 @@
 {
   "version": 1,
-  "updated": "2026-12-28",
+  "updated": "2026-12-30",
   "mods": {
+    "somnambula": {
+      "packages": [
+        {
+          "type": "mod",
+          "title": "Сомнамбула",
+          "version": "1.0",
+          "mirrors": [
+            {
+              "host": "google-drive",
+              "page": "https://drive.google.com/file/d/1ttH3H-DD3VaQWCuelK3gY6eGEx7ZE8UE/view",
+              "files": [
+                {
+                  "name": "Somnambula_1.0_Standalone_CoP_1.6.02.zip",
+                  "size": 2802542295,
+                  "method": "direct",
+                  "url": "https://drive.usercontent.google.com/download?id=1ttH3H-DD3VaQWCuelK3gY6eGEx7ZE8UE&export=download&confirm=t"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "script_ny2027": {
+      "packages": [
+        {
+          "type": "mod",
+          "title": "Кто Украл Праздник? 2",
+          "mirrors": [
+            {
+              "host": "google-drive",
+              "page": "https://drive.google.com/drive/folders/1f83xBYz-JfxZvxOKRF8agYgFDSGXC_Qj",
+              "files": [
+                {
+                  "name": "WSH2.part1.rar",
+                  "size": 4187593113,
+                  "method": "direct",
+                  "url": "https://drive.usercontent.google.com/download?id=1dz1583NsF711cNGmK2Ps5vqq-pEvMNo5&export=download&confirm=t"
+                },
+                {
+                  "name": "WSH2.part2.rar",
+                  "size": 1373747801,
+                  "method": "direct",
+                  "url": "https://drive.usercontent.google.com/download?id=1ex7UNZiaIGXZzcyBzOQPPzJcSmvUx06X&export=download&confirm=t"
+                }
+              ]
+            },
+            {
+              "host": "yandex-disk",
+              "page": "https://disk.360.yandex.ru/d/i4pOtytpZD_t2A",
+              "files": [
+                {
+                  "name": "WSH2.part1.rar",
+                  "size": 4187593113,
+                  "method": "yandex-api",
+                  "url": "https://cloud-api.yandex.net/v1/disk/public/resources/download?public_key=https%3A%2F%2Fdisk.360.yandex.ru%2Fd%2Fi4pOtytpZD_t2A&path=%2FWSH2.part1.rar"
+                },
+                {
+                  "name": "WSH2.part2.rar",
+                  "size": 1373747801,
+                  "method": "yandex-api",
+                  "url": "https://cloud-api.yandex.net/v1/disk/public/resources/download?public_key=https%3A%2F%2Fdisk.360.yandex.ru%2Fd%2Fi4pOtytpZD_t2A&path=%2FWSH2.part2.rar"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "patch",
+          "title": "Патч 1.02",
+          "version": "1.02",
+          "note": "Включает патч 1.01.",
+          "mirrors": [
+            {
+              "host": "yandex-disk",
+              "page": "https://disk.yandex.ru/d/gQjP35ztHgwBXQ",
+              "files": [
+                {
+                  "name": "patch1_02.rar",
+                  "size": 608163,
+                  "method": "yandex-api",
+                  "url": "https://cloud-api.yandex.net/v1/disk/public/resources/download?public_key=https%3A%2F%2Fdisk.yandex.ru%2Fd%2FgQjP35ztHgwBXQ"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
     "sgm_revive": {
       "packages": [
         {
