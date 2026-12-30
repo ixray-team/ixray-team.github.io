@@ -15,8 +15,7 @@
       "description": "Play Call of Pripyat on the IX-Ray engine.",
       "includes": [
         "The IX-Ray engine",
-        "Engine shaders, textures and scripts",
-        "DLSS and FSR 2 support"
+        "A set of base resources the engine needs to run"
       ]
     },
     "developer": {
@@ -24,7 +23,9 @@
       "description": "Write and debug mods: the engine with debug information.",
       "includes": [
         "Everything in the build for playing",
-        "Engine debug information"
+        "Debugging tools",
+        "Profiling tools",
+        "Cheat commands"
       ]
     }
   },
