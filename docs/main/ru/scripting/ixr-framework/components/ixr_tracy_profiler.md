@@ -1,5 +1,9 @@
 
 # IXR Framework (LUA Фреймворк)
+
+> [!NOTE]
+> Только ветка `default`. В `develop` используется [IXR PROFILER](ixr_profiler.md).
+
 > [!IMPORTANT]
 > **Статус**: Поддерживается<br>
 > **Минимальная версия**: 1.4.0

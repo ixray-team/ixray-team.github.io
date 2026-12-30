@@ -6,7 +6,7 @@
 
 ## Overview
 
-This reference describes the `default` branch. Check the platform, renderer, and version on each feature page. Features from `default` first documented in this update are marked as 1.4.
+This reference describes the `default` branch. Features available only in the `develop` branch are marked on their pages. Check the platform, renderer, and version on each feature page. Features from `default` first documented in this update are marked as 1.4.
 
 ## Sections
 

@@ -1,5 +1,9 @@
 
 # IXR Framework (LUA Framework)
+
+> [!NOTE]
+> `default` branch only. The `develop` branch uses [IXR PROFILER](ixr_profiler.md).
+
 > [!IMPORTANT]
 > **Status**: Supported<br>
 > **Minimum version**: 1.4.0

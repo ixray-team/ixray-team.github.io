@@ -21,7 +21,13 @@ This page serves as an overview of new UI features. Each page below is provided 
 9. [Weight progress bar](weight-progress-bar.md)
 10. [Sleep dialog](sleep-dialog.md)
 11. [3D inventory icons](3d-icons.md)
-12. [Scrollbar profiles](scrollbar-profiles.md)
+12. [PDA map legend, spot filters and hotkeys](pda-map-legend-hotkeys.md)
+13. [Scrollbar profiles](scrollbar-profiles.md)
+14. [PDA task tab](pda-task-journal.md)
+15. [PDA "Records" tab](pda-records.md)
+16. [PDA "Reference" tab](pda-reference.md)
+17. [Hotkeys: actions, contexts and hints](hotkeys.md)
+18. [Weapon customization window](weapon-customize.md)
 
 ## Quick toggles
 

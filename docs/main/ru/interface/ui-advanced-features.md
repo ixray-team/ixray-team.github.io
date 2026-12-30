@@ -17,10 +17,16 @@
 5. [Патроны, оружие, режим огня](hud-weapon-ammo-fire-mode.md)
 6. [Состояние предмета и проценты](item-condition-percent-display.md)
 7. [Радиальные индикаторы](radial-progress-shape.md)
-8. [SVG на HUD](hud-svg-vector-icons.md)
+8. [SVG на HUD](svg-icons.md)
 9. [Прогресс бар веса](weight-progress-bar.md)
 10. [Окно сна](sleep-dialog.md)
-11. [Профили полос прокрутки](scrollbar-profiles.md)
+11. [Легенда карты, фильтры спотов и хоткеи ПДА](pda-map-legend-hotkeys.md)
+12. [Профили полос прокрутки](scrollbar-profiles.md)
+13. [Вкладка заданий ПДА](pda-task-journal.md)
+14. [Вкладка «Записи» ПДА](pda-records.md)
+15. [Вкладка «Справка» ПДА](pda-reference.md)
+16. [Хоткеи: действия, контексты и подсказки](hotkeys.md)
+17. [Окно настройки обвеса оружия](weapon-customize.md)
 
 ## Быстрые переключатели
 
