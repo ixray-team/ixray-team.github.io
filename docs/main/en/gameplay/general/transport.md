@@ -264,6 +264,24 @@ The occupied seat is saved; old saves open on the driver seat. In multiplayer th
 
 Multiplayer also shares the car state: engine, lights, transmission, health, fuel, doors and wheels. The client sitting in the car is the source of that state; other clients receive a network snapshot and cannot overwrite an occupied car. If a client model has a different door or wheel set, its state is not applied. Weapons and turrets, ammunition and the trunk are not synchronized in multiplayer yet.
 
+### Tire pressure gauge
+
+> [!WARNING]
+> Prepared for `develop`: the implementation is currently local to the engine working tree and has not been published. This instrument is not available in current published builds.
+
+In the needle bone section of the model config, replace the generic `gauge` placeholder with:
+
+```ini
+[tire]
+tire_pressure
+tire_pressure_min_angle = 0
+tire_pressure_max_angle = 110
+```
+
+With the engine running, the target angle is `min + (max - min) * (intact wheels / all wheels)`. All physical wheels count, not just driven wheels. A wheel counts as broken only when fully destroyed, at the same threshold used by the existing radius reduction; partial damage does not affect the reading. Repair restores the reading. For example, three intact wheels out of four give 75° on a 0–100° scale.
+
+Angles are in degrees relative to the needle's original model pose, with the same rotation direction as `gauge_angle`. Negative angles and reversed scales are supported; both angles default to 0. With the engine off or no wheels, the target is the original model pose (0°), not `tire_pressure_min_angle`. Movement is smooth like `gauge`; after loading, the reading follows the restored wheel state. Existing `gauge` behavior is unchanged. When migrating, remove `gauge` and `gauge_angle` from this section and use the settings above instead.
+
 ### Driver steering animation
 
 In `[veh_base_animations]` (`configs/models/vehicles/veh_base.ltx`):
@@ -365,6 +383,17 @@ body_deformation_glass_limit = 0
 - A single contact makes a round dent. If the body hits the same obstacle at several points during `collision_hit_cooldown` (usually 0.1 seconds), one dent can extend along the panel, for example from the bumper to the upper cab. At the end of the interval the strongest contact sets the peak depth. Relative impact strength controls the depth towards either end. The model dimensions along each axis limit the distance between contacts.
 - Secondary contacts deal no extra damage and do not restart the timer. Only body bones in `[collision_damage]` that pass `collision_hit_threshold` qualify. Wheel contacts, impacts from substantially different directions and contacts below 10% of the strongest hit are excluded. Setting `collision_hit_cooldown = 0` disables grouping within the interval.
 - Saves hold up to eight dents per vehicle. Nearby impacts in the same direction merge. Repairing a car from 60% to 80% health halves the depth of every dent. Full repair restores the original shape.
+
+#### Obstacle-shaped impact dents
+
+> [!WARNING]
+> The additions below are currently local engine changes and have not been published. They require post-build validation.
+
+- With `body_deformation_factor > 0` in R4, impact strength controls dent depth while the obstacle surface controls its shape. Supported surfaces include solid level triangles and physical boxes, cylinders and spheres, including adjacent parts of compound collision shapes. When two cars collide, each receives its own dent without changing damage calculation.
+- Repeated impacts first compress protruding parts of the already damaged model. The surface between vertices of long bumper polygons also counts. Each event applies one dent regardless of contact count. Physical shapes and handling stay unchanged.
+- A wall or flat box face requires a continuous patch around the impact spanning at least 0.75 m and three grid steps along both axes. After a corner hits first, body parts still protruding beyond the impact plane are compressed further; small surface detail and deeper existing dents remain. Oblique impacts compress the near side more strongly.
+- Poles, cylinders, spheres and narrow faces retain a local imprint. Compound objects use the shape of the part actually touched. Wall boundaries and openings use a 21 × 15 grid with additional midpoint checks; smaller gaps and details may be smoothed out. Up to 32 physical primitives are used. Missing reliable surface data, more than 256 suitable triangles or an impact without local contact data falls back to the previous local or elongated dent.
+- No new keys are needed. Saves hold up to eight dents. Overlapping broad-surface imprints can accumulate with direction changes of up to 5°. Old saves remain readable. Partial repair reduces both dent depth and additional wall compression; full repair removes deformation.
 
 ### Tire deformation
 
