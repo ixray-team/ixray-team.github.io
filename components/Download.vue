@@ -1,7 +1,6 @@
 <script setup lang="ts">
 import { computed, onMounted, ref } from 'vue'
 import { useData, withBase } from 'vitepress'
-import VkArticleWidget from './VkArticleWidget.vue'
 import { data as builtRelease, type GithubRelease } from './release.data.mts'
 import enCopy from '../docs/main/en/download.json'
 import ruCopy from '../docs/main/ru/download.json'
@@ -296,11 +295,6 @@ const fileGroups = computed(() => {
           </table>
         </details>
       </div>
-    </section>
-
-    <section>
-      <h2 class="dl-heading">{{ copy.article }}</h2>
-      <VkArticleWidget />
     </section>
   </div>
 </template>

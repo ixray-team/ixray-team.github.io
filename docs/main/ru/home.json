@@ -1,0 +1,104 @@
+{
+  "title": "IX-Ray Platform",
+  "lead": "IX-Ray — это форк движка X-Ray 1.6, который направлен на улучшение игрового процесса и упрощение разработки модификаций. Общими целями проекта являются улучшение опыта разработки и игрового опыта, исправление множества ошибок оригинального движка и расширение поддержки новых функций.",
+  "download": "Скачать",
+  "downloadHref": "/download",
+  "docs": "Документация",
+  "docsHref": "/main/documentation",
+  "video": {
+    "url": "https://www.youtube.com/watch?v=AS8tWao9t0A",
+    "title": "Дневники разработки IX-Ray Platform №2"
+  },
+  "news": {
+    "title": "Новое в 1.4",
+    "all": "Весь список изменений",
+    "allHref": "https://github.com/ixray-team/ixray-1.6-stcop/blob/r1.4/doc/CHANGELOG.rus.md",
+    "items": [
+      {
+        "title": "Графика",
+        "text": "Переработанный PBR, новые отражения, FSR 3.1 и свежая версия DLSS.",
+        "href": "/graphics/pbr",
+        "image": "/home/pbr.webp",
+        "wide": true
+      },
+      {
+        "title": "Вся трилогия на одном движке",
+        "text": "Наша платформа полностью поддерживает оригинальное издание трилогии S.T.A.L.K.E.R.: «Тень Чернобыля», «Чистое небо» и «Зов Припяти».",
+        "href": "/platforms/shadow-of-chernobyl/technical-features",
+        "games": [
+          { "id": "soc", "title": "Тень Чернобыля" },
+          { "id": "cs", "title": "Чистое небо" },
+          { "id": "cop", "title": "Зов Припяти" }
+        ]
+      },
+      {
+        "icon": "gamepad",
+        "title": "Геймпады",
+        "text": "Вся игра с контроллера. На DualSense работают гироскоп, тачпад и адаптивные курки.",
+        "href": "/gameplay/general/gamepads"
+      },
+      {
+        "icon": "pda",
+        "title": "3D-КПК и предметы",
+        "text": "КПК в руках персонажа, объёмные иконки в инвентаре и векторный интерфейс.",
+        "href": "/interface/3d-icons"
+      },
+      {
+        "icon": "threads",
+        "title": "Многопоточный рендер",
+        "text": "Сцена, свет и тени готовятся в несколько потоков, деревья и трава рисуются пачками."
+      },
+      {
+        "icon": "weapon",
+        "title": "Gunslinger",
+        "text": "Полная поддержка оружейного мода Gunslinger."
+      },
+      {
+        "icon": "editors",
+        "title": "SDK и сборка уровней",
+        "text": "Обновлённые редакторы с браузером ресурсов, плагины для Maya 2025–2027 и единый компилятор уровней с расчётом света на видеокарте.",
+        "href": "/editors/ixr-sdk",
+        "wide": true
+      }
+    ]
+  },
+  "start": {
+    "title": "С чего начать",
+    "items": [
+      {
+        "title": "Хочу играть",
+        "links": [
+          { "icon": "download", "text": "Скачать платформу", "href": "/download" },
+          { "icon": "install", "text": "Как установить", "href": "/main/download" },
+          { "icon": "catalog", "text": "Каталог модификаций", "href": "/mods/released/mods" }
+        ]
+      },
+      {
+        "title": "Разработка модификаций",
+        "links": [
+          { "icon": "start", "text": "Первые шаги", "href": "/main/getting-started" },
+          { "icon": "editors", "text": "Редакторы IX-Ray SDK", "href": "/editors/ixr-sdk" },
+          { "icon": "code", "text": "Функции и события Lua", "href": "/scripting/lua-callbacks" }
+        ]
+      }
+    ]
+  },
+  "mods": {
+    "title": "Последние релизы",
+    "all": "Все моды ({total})",
+    "allHref": "/mods/released/mods"
+  },
+  "articles": {
+    "title": "Статьи"
+  },
+  "community": {
+    "title": "Сообщество",
+    "text": "Новости, помощь с установкой и разработкой, голосования о будущем проекта.",
+    "links": [
+      { "icon": "telegram", "text": "Telegram", "href": "https://t.me/ixray_platform" },
+      { "icon": "discord", "text": "Discord", "href": "https://discord.gg/hWTbHxaYWz" },
+      { "icon": "github", "text": "GitHub", "href": "https://github.com/ixray-team/ixray-1.6-stcop" },
+      { "icon": "boosty", "text": "Boosty", "href": "https://boosty.to/ixray_platform" }
+    ]
+  }
+}

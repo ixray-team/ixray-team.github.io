@@ -1,0 +1,104 @@
+{
+  "title": "IX-Ray Platform",
+  "lead": "IX-Ray is a fork of X-Ray Engine 1.6, aimed at improving gameplay and developer experience, fixing original bugs and expanding capabilities for modmakers.",
+  "download": "Download",
+  "downloadHref": "/en/download",
+  "docs": "Documentation",
+  "docsHref": "/en/main/documentation",
+  "video": {
+    "url": "https://www.youtube.com/watch?v=AS8tWao9t0A",
+    "title": "IX-Ray Platform development diary #2"
+  },
+  "news": {
+    "title": "New in 1.4",
+    "all": "Full changelog",
+    "allHref": "https://github.com/ixray-team/ixray-1.6-stcop/blob/r1.4/.github/CHANGELOG.md",
+    "items": [
+      {
+        "title": "Graphics",
+        "text": "Reworked PBR, new reflections, FSR 3.1 and an up-to-date DLSS.",
+        "href": "/en/graphics/pbr",
+        "image": "/home/pbr.webp",
+        "wide": true
+      },
+      {
+        "title": "The whole trilogy on one engine",
+        "text": "Our platform fully supports the original release of the S.T.A.L.K.E.R. trilogy: Shadow of Chernobyl, Clear Sky and Call of Pripyat.",
+        "href": "/en/platforms/shadow-of-chernobyl/technical-features",
+        "games": [
+          { "id": "soc", "title": "Shadow of Chernobyl" },
+          { "id": "cs", "title": "Clear Sky" },
+          { "id": "cop", "title": "Call of Pripyat" }
+        ]
+      },
+      {
+        "icon": "gamepad",
+        "title": "Gamepads",
+        "text": "Play the whole game on a controller. DualSense gyro, touchpad and adaptive triggers work too.",
+        "href": "/en/gameplay/general/gamepads"
+      },
+      {
+        "icon": "pda",
+        "title": "3D PDA and items",
+        "text": "A PDA in the character's hands, 3D inventory icons and a vector interface.",
+        "href": "/en/interface/3d-icons"
+      },
+      {
+        "icon": "threads",
+        "title": "Multithreaded rendering",
+        "text": "Scene, lighting and shadows are prepared on several threads, trees and grass are drawn in batches."
+      },
+      {
+        "icon": "weapon",
+        "title": "Gunslinger",
+        "text": "Full support for the Gunslinger weapon mod."
+      },
+      {
+        "icon": "editors",
+        "title": "SDK and level building",
+        "text": "Refreshed editors with a content browser, Maya 2025–2027 plugins and a single level compiler with GPU lighting.",
+        "href": "/en/editors/ixr-sdk",
+        "wide": true
+      }
+    ]
+  },
+  "start": {
+    "title": "Where to start",
+    "items": [
+      {
+        "title": "I want to play",
+        "links": [
+          { "icon": "download", "text": "Download the platform", "href": "/en/download" },
+          { "icon": "install", "text": "How to install", "href": "/en/main/download" },
+          { "icon": "catalog", "text": "Mod catalog", "href": "/en/mods/released/mods" }
+        ]
+      },
+      {
+        "title": "Mod development",
+        "links": [
+          { "icon": "start", "text": "First steps", "href": "/en/main/getting-started" },
+          { "icon": "editors", "text": "IX-Ray SDK editors", "href": "/en/editors/ixr-sdk" },
+          { "icon": "code", "text": "Lua functions and callbacks", "href": "/en/scripting/lua-callbacks" }
+        ]
+      }
+    ]
+  },
+  "mods": {
+    "title": "Latest releases",
+    "all": "All mods ({total})",
+    "allHref": "/en/mods/released/mods"
+  },
+  "articles": {
+    "title": "Articles"
+  },
+  "community": {
+    "title": "Community",
+    "text": "News, help with setup and development, and polls about the future of the project.",
+    "links": [
+      { "icon": "telegram", "text": "Telegram", "href": "https://t.me/ixray_platform" },
+      { "icon": "discord", "text": "Discord", "href": "https://discord.gg/hWTbHxaYWz" },
+      { "icon": "github", "text": "GitHub", "href": "https://github.com/ixray-team/ixray-1.6-stcop" },
+      { "icon": "boosty", "text": "Boosty", "href": "https://boosty.to/ixray_platform" }
+    ]
+  }
+}

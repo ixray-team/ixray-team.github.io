@@ -253,9 +253,9 @@ export const mainSidebar: DefaultTheme.Sidebar = [
     text: "Platforms and multiplayer",
     collapsed: true,
     items: [
-      { text: "Technical features", link: "/en/platforms/clear-sky/technical-features" },
-      { text: "Technical features", link: "/en/platforms/shadow-of-chernobyl/technical-features" },
-      { text: "General information", link: "/en/platforms/multiplayer/general-information" },
+      { text: "Shadow of Chernobyl", link: "/en/platforms/shadow-of-chernobyl/technical-features" },
+      { text: "Clear Sky", link: "/en/platforms/clear-sky/technical-features" },
+      { text: "Multiplayer", link: "/en/platforms/multiplayer/general-information" },
       { text: "Dedicated Server", link: "/en/platforms/multiplayer/dedicated-server" },
     ],
   },
