@@ -28,23 +28,30 @@ jobs:
         with:
           node-version: '24'
           cache: 'npm'
-          cache-dependency-path: docs/package-lock.json
+          cache-dependency-path: package-lock.json
 
       - name: Setup Pages
         uses: actions/configure-pages@v6
         
       - name: Install dependencies
-        working-directory: docs/
         run: npm ci
         
       - name: Build VitePress site
-        working-directory: docs/
         run: npm run docs:build
+
+      # The site keeps its old address, /ixray-1.6-stcop/, so it is published in a subfolder.
+      # GitHub Pages only uses the 404 page from the root.
+      - name: Assemble site
+        run: |
+          mkdir -p _site
+          cp -r root/. _site/
+          cp -r config/.vitepress/dist _site/ixray-1.6-stcop
+          cp config/.vitepress/dist/404.html _site/404.html
 
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v5
         with:
-          path: docs/config/.vitepress/dist/
+          path: _site/
 
   deploy:
     environment:

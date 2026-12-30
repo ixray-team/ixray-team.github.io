@@ -38,7 +38,7 @@ export const enLocale = {
       linkText: 'Take me home'
     },
     editLink: {
-      pattern: 'https://github.com/ixray-team/ixray-1.6-stcop/edit/default/docs/docs/:path',
+      pattern: 'https://github.com/ixray-team/ixray-team.github.io/edit/default/docs/:path',
       text: 'Edit page'
     },
     lastUpdated: {

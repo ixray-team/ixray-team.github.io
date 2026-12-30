@@ -1,3 +1,12 @@
+# Сайт IX-Ray Platform
+
+Исходники сайта https://ixray-team.github.io/ixray-1.6-stcop/. Репозиторий движка: https://github.com/ixray-team/ixray-1.6-stcop
+
+- `docs` — страницы, `components` — компоненты Vue, `config/.vitepress` — настройки и меню.
+- `root` — файлы для корня https://ixray-team.github.io/, сейчас там переадресация на сайт.
+- Ветка `default` публикуется автоматически. В `develop` лежит документация для ветки `develop` движка.
+- Сайт публикуется в подпапку `ixray-1.6-stcop`, чтобы старые ссылки работали. Не меняйте `base` в `config.mts` отдельно от `deploy.yml`.
+
 ## Зависимости
 - NodeJS (https://nodejs.org/en/download)
 
