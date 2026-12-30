@@ -2,21 +2,9 @@
 import { computed, onMounted, ref } from 'vue'
 import { useData, withBase } from 'vitepress'
 import VkArticleWidget from './VkArticleWidget.vue'
+import { data as builtRelease, type GithubRelease } from './release.data.mts'
 import enCopy from '../docs/main/en/download.json'
 import ruCopy from '../docs/main/ru/download.json'
-
-interface GithubAsset {
-  name: string
-  size: number
-  browser_download_url: string
-}
-
-interface GithubRelease {
-  tag_name: string
-  published_at: string
-  html_url: string
-  assets: GithubAsset[]
-}
 
 const apiUrl = 'https://api.github.com/repos/ixray-team/ixray-1.6-stcop/releases/latest'
 
@@ -40,7 +28,7 @@ const isEnglish = computed(() => lang.value.startsWith('en'))
 const locale = computed(() => (isEnglish.value ? 'en-US' : 'ru-RU'))
 const copy = computed(() => (isEnglish.value ? enCopy : ruCopy))
 
-const release = ref<GithubRelease | null>(null)
+const release = ref<GithubRelease | null>(builtRelease)
 const failed = ref(false)
 const linuxOpen = ref(false)
 const gameId = ref('cop')
@@ -50,13 +38,14 @@ const gameTitle = computed(
 )
 const withGame = (text: string) => text.replace('{game}', gameTitle.value)
 
+// Данные уже встроены при сборке, запрос нужен, только если с тех пор вышел новый релиз.
 onMounted(async () => {
   try {
     const response = await fetch(apiUrl, { headers: { Accept: 'application/vnd.github+json' } })
     if (!response.ok) throw new Error(`GitHub API responded with ${response.status}`)
     release.value = await response.json()
   } catch (err) {
-    failed.value = true
+    failed.value = !release.value
     console.warn('Download: failed to load release', err)
   }
 })
@@ -89,6 +78,7 @@ const status = computed(() => {
     year: 'numeric',
     month: 'long',
     day: 'numeric',
+    timeZone: 'UTC',
   })
   return copy.value.released.replace('{version}', version.value).replace('{date}', date)
 })
