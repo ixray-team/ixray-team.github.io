@@ -22,6 +22,7 @@ interface ModCard {
   image?: string
   score?: string
   rank?: string
+  catalog?: string
 }
 
 const props = defineProps<{
@@ -209,13 +210,13 @@ const mods = computed(() => copy.value.mods as ModCard[])
   --accent: #72d6ff;
   --accent-subtle: rgba(114, 214, 255, 0.08);
 
-  --badge-score-bg: rgba(16, 185, 129, 0.18);
-  --badge-score-border: rgba(16, 185, 129, 0.5);
-  --badge-score-text: #6ee7b7;
+  --badge-score-bg: rgba(4, 47, 36, 0.94);
+  --badge-score-border: #10b981;
+  --badge-score-text: #a7f3d0;
 
-  --badge-rank-bg: rgba(99, 102, 241, 0.2);
-  --badge-rank-border: rgba(99, 102, 241, 0.5);
-  --badge-rank-text: #a5b4fc;
+  --badge-rank-bg: rgba(35, 32, 92, 0.94);
+  --badge-rank-border: #818cf8;
+  --badge-rank-text: #e0e7ff;
 
   --btn-bg: rgba(114, 214, 255, 0.12);
   --btn-bg-hover: rgba(114, 214, 255, 0.2);
@@ -352,15 +353,14 @@ const mods = computed(() => copy.value.mods as ModCard[])
 .mod-card__badge {
   display: inline-flex;
   align-items: center;
-  padding: 3px 8px;
+  padding: 4px 8px;
   border-radius: 6px;
-  font-size: 10px;
+  font-size: 11px;
   font-weight: 700;
-  letter-spacing: 0.06em;
+  letter-spacing: 0.04em;
   text-transform: uppercase;
   line-height: 1;
-  backdrop-filter: blur(6px);
-  -webkit-backdrop-filter: blur(6px);
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.45);
 }
 
 .mod-card__badge-icon {
