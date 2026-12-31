@@ -8,6 +8,14 @@
   },
   "mods": [
     {
+      "id": "whitelist",
+      "title": "Clean Slate",
+      "description": "A stalker named Krai comes to the Zone to start his life over, but his past catches up with him even here. A remake of the mod “How to Join Duty?” with a continuous, linear, event-packed story. The ending depends on the player's actions.",
+      "author": "Neptun & DrombeyS",
+      "link": "https://ap-pro.ru/forums/topic/16219-proekt-chistyy-list/",
+      "image": "https://ap-pro.ru/uploads/monthly_2026_12/WhiteCleanLogoHigh.thumb.jpg.8ea8daf410c48a100e8cdf1ac09c5856.jpg"
+    },
+    {
       "id": "somnambula",
       "title": "Somnambula",
       "description": "A story mod about Motor, a stalker who has started sleepwalking. Four hidden pages of Bagor's diary open an investigation that leads from Zaton to Jupiter and Pripyat. Several paths through the story and three endings. Made with the help of AI.",

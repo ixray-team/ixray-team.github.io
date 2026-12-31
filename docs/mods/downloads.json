@@ -1,7 +1,42 @@
 {
   "version": 1,
-  "updated": "2026-12-30",
+  "updated": "2026-12-31",
   "mods": {
+    "whitelist": {
+      "packages": [
+        {
+          "type": "mod",
+          "title": "Чистый лист",
+          "version": "1.0",
+          "mirrors": [
+            {
+              "host": "google-drive",
+              "page": "https://drive.google.com/file/d/1LhcoXOLtM4hPu-g5rchl6nZPq0SiuVKw/view",
+              "files": [
+                {
+                  "name": "The Project Clean Slate 1.0.7z",
+                  "size": 3790526459,
+                  "method": "direct",
+                  "url": "https://drive.usercontent.google.com/download?id=1LhcoXOLtM4hPu-g5rchl6nZPq0SiuVKw&export=download&confirm=t"
+                }
+              ]
+            },
+            {
+              "host": "yandex-disk",
+              "page": "https://disk.yandex.ru/d/733o78XKFRQ39w",
+              "files": [
+                {
+                  "name": "The Project Clean Slate 1.0.7z",
+                  "size": 3790526459,
+                  "method": "yandex-api",
+                  "url": "https://cloud-api.yandex.net/v1/disk/public/resources/download?public_key=https%3A%2F%2Fdisk.yandex.ru%2Fd%2F733o78XKFRQ39w"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
     "somnambula": {
       "packages": [
         {
