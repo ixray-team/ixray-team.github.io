@@ -19,6 +19,31 @@ The `game_object` methods attach or detach the actor from a `CHolderCustom` obje
 | `car:add_fuel(amount)` | Adds fuel up to tank capacity and returns the amount added. |
 | `car.fuel`, `car.fuel_tank` | Current fuel and tank capacity. Both fields are readable and writable. |
 
+## Battery in the `develop` branch
+
+These methods require a build with vehicle battery support. Call them on the `game_object` returned by `get_attached_vehicle()` or `level.object_by_id()`. No `CCar` cast is needed.
+
+| Call | Effect |
+| --- | --- |
+| `object:get_car_battery_charge()` | Returns the charge fraction from 0 to 1, 1 for a vehicle with simulation disabled, or −1 for other object types. |
+| `object:set_car_battery_charge(value)` | Sets charge and returns `true`. Returns `false` for other object types, disabled simulation, invalid numbers or values outside 0–1. |
+
+This example adds ten percentage points to the actor's vehicle battery. A reading of 0 is a valid flat battery.
+
+```lua
+local function top_up_battery(actor)
+    local vehicle = actor:get_attached_vehicle()
+    if not vehicle then
+        return false
+    end
+    local charge = vehicle:get_car_battery_charge()
+    if charge < 0 or charge >= 1 then
+        return false
+    end
+    return vehicle:set_car_battery_charge(math.min(1, charge + 0.1))
+end
+```
+
 ## Examples
 
 ### Refueling a car by ID

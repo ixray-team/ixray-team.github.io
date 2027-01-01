@@ -264,10 +264,95 @@ The occupied seat is saved; old saves open on the driver seat. In multiplayer th
 
 Multiplayer also shares the car state: engine, lights, transmission, health, fuel, doors and wheels. The client sitting in the car is the source of that state; other clients receive a network snapshot and cannot overwrite an occupied car. If a client model has a different door or wheel set, its state is not applied. Weapons and turrets, ammunition and the trunk are not synchronized in multiplayer yet.
 
-### Tire pressure gauge
+### Vehicle battery
 
-> [!WARNING]
-> Prepared for `develop`: the implementation is currently local to the engine working tree and has not been published. This instrument is not available in current published builds.
+> [!NOTE]
+> Battery simulation, needle calibration, the extended HUD and particle fallback lists require a build with the corresponding `develop` changes. These changes have yet to be published.
+
+In single player, specify a replacement item in the vehicle section of `vehicles.ltx`. Vehicles can inherit these keys from `[m_car_base]`. This example uses a medkit for testing and shows the defaults for the other keys.
+
+```ini
+battery_item = medkit
+battery_initial_charge = 0.7
+battery_start_consumption = 0.02
+battery_charge_rate = 0.001
+battery_light_consumption = 0.0005
+```
+
+If `battery_item` is missing or empty after inheritance, charge stays at 100% and consumption and replacement are disabled. The same applies in multiplayer.
+
+| Key | Effect |
+| --- | --- |
+| `battery_initial_charge` | Fraction of capacity from 0 to 1. Two comma-separated values such as `0.32, 0.89` define a random initial charge range. |
+| `battery_start_consumption` | Cost per start attempt, including failed attempts. Starting requires a positive charge sufficient for at least one attempt. |
+| `battery_charge_rate` | Maximum fraction of capacity generated per second. Output rises from half at idle to full at the midpoint of the RPM range. The alternator produces no charge while cranking. |
+| `battery_light_consumption` | Load per second from working headlights when switched on. It is subtracted from alternator output. Open doors and automatic interior lights draw no charge. |
+
+With these values, charge stays constant at idle with the headlights on. With the engine off, headlights drain 3% of capacity per minute even after the driver leaves and physics goes to sleep. The lights go out when the battery runs flat with the engine off. Simulation runs only while the vehicle is online in ALife. Charge is saved with the vehicle. Older saves without battery data use the initial charge.
+
+To replace the battery, stop the engine and slow to 1 km/h or less. While seated or with the trunk open, select **Replace battery** on the item in the backpack or trunk. This consumes one item and restores full charge. Replacement is unavailable at full charge, while cranking or after an explosion.
+
+In builds without `MASTER_GOLD`, sit in a vehicle and run `rs_car_recharge` without arguments to fully charge the battery without consuming an item. Use `rs_car_info on` to see the current charge percentage. See also [reading and changing charge in Lua](vehicle-lua.md).
+
+### Needle calibration
+
+In the needle bone section, `*_offset` sets the scale zero in degrees relative to the bone's original pose. It applies from the first frame, even with the engine off. Only the deflection from that zero is animated.
+
+Supported keys are `speedometer_offset`, `tachometer_offset`, `fuel_offset`, `temp_offset`, `pressure_offset`, `battery_offset`, `gauge_offset`, `tire_pressure_offset`, `brakes_pressure_offset` and `brakes_pressure_apply_offset`. A negative `*_factor` reverses the entire scale, including its zero, on the speedometer, tachometer and pressure gauge. Clock offsets still use time units.
+
+With the engine running, the fuel needle targets `fuel_offset + fuel_angle × fuel fraction`. To preserve old readings, convert a nonzero offset once using `new fuel_offset = old fuel_offset × π / 180 × fuel_angle`. For example, with `fuel_angle = 66`, change `-31` to `-35.7`.
+
+#### Ammeter and voltmeter
+
+```ini
+[battery]
+battery
+battery_offset = 0
+battery_angle = -9
+battery_factor = 1
+battery_voltmeter = false
+```
+
+Let `Q` be the charge fraction and `I` the alternator output minus headlight load divided by `battery_charge_rate`, clamped to −1 through +1. With zero charge rate, `I` is −1 under discharge and 0 without load. Full deflection from the scale zero is `battery_angle × (1 + battery_factor)`, or −18° in this example.
+
+| Mode | Deflection from `battery_offset` |
+| --- | --- |
+| Ammeter, `battery_voltmeter = false` (default) | Full deflection times `I`. For positive current, multiply the reading by `1 − 0.8 × Q` as well. Discharge reverses the needle. Cranking gives full reverse deflection. |
+| Voltmeter, `battery_voltmeter = true` | With the engine running, the angle is `battery_angle × Q × (1 + battery_factor × max(0, I))`. With only the headlights on it is `battery_angle × Q`. While cranking it is `battery_angle × Q × 0.35`. |
+
+Both gauges return to the scale zero when the engine, starter and headlights are off. Ammeter taper affects only the needle. With battery simulation disabled, the gauge ignores the mode setting, follows RPM while the engine runs and returns to `battery_offset` when it stops, even with the lights on.
+
+### Extended vehicle HUD
+
+For SoC, CS and CoP, check both layouts in `configs/ui/car_panel.xml` and `car_panel_16.xml`. Add any of these optional indicators alongside the existing engine and headlight lamps in `car_panel`. Define each state as a child XML node with its own texture.
+
+| Node | States |
+| --- | --- |
+| `car_handbrake_lamp` | `on` when the handbrake is engaged, otherwise `off`. |
+| `car_battery_lamp` | Below 50%, shows `on` (yellow). At 10% or less, alternates between `on` and `critical` every 0.5 s. Insufficient charge to start takes priority and shows steady `critical` (red). Otherwise, or with simulation disabled, shows `off`. |
+| `car_wheels_lamp` | `partial` for some broken wheels, `all` for all wheels broken, otherwise `off`. |
+| `car_detector_lamp` | Hidden without a mounted detector. A mounted detector shows `off` until it detects an artifact, then `on`. |
+
+The optional child `<nitro_color r="255" g="0" b="0" a="255" />` inside `car_engine_lamp` sets the engine lamp color while nitro is active. The default is red.
+
+The `motion_icon_offset_y` and `quick_slots_offset_y` attributes of `car_panel` shift the standalone player indicator (SoC) and quick slots (CoP) vertically, respectively. Negative values move the block up in UI units. Both default to 0. Hiding the panel or exiting restores the original positions. An indicator embedded in the minimap stays in place.
+
+### Particle fallbacks
+
+In the model config, list effect or group names in order of preference, separated by commas. The engine selects the first available entry. A single name still works.
+
+```ini
+[damage_particles]
+car_damage_particles3 = weapons\flame_rocket, static\monsters_fire_idle
+```
+
+- In `[damage_particles]`, lists work with `car_damage_particles1`, `car_damage_particles2`, `car_damage_particles3`, `wheels_damage_particles1` and `wheels_damage_particles2`.
+- In `[car_definition]`, use `exhaust_particles`, `exhaust_particles_damaged`, `nitro_particles` and `pop_particles`. For `exhaust_particles`, the engine also tries `vehiclefx\exhaust_1` after the list.
+- For explosions, use `explode_particles` in `[explosion]`.
+
+If none of the listed names match, the engine logs a warning. If there is no available default either, only the visual effect is skipped. Explosion sound, timing and damage are preserved.
+
+### Tire pressure gauge
 
 In the needle bone section of the model config, replace the generic `gauge` placeholder with:
 
@@ -280,7 +365,7 @@ tire_pressure_max_angle = 110
 
 With the engine running, the target angle is `min + (max - min) * (intact wheels / all wheels)`. All physical wheels count, not just driven wheels. A wheel counts as broken only when fully destroyed, at the same threshold used by the existing radius reduction; partial damage does not affect the reading. Repair restores the reading. For example, three intact wheels out of four give 75° on a 0–100° scale.
 
-Angles are in degrees relative to the needle's original model pose, with the same rotation direction as `gauge_angle`. Negative angles and reversed scales are supported; both angles default to 0. With the engine off or no wheels, the target is the original model pose (0°), not `tire_pressure_min_angle`. Movement is smooth like `gauge`; after loading, the reading follows the restored wheel state. Existing `gauge` behavior is unchanged. When migrating, remove `gauge` and `gauge_angle` from this section and use the settings above instead.
+Angles are in degrees relative to `tire_pressure_offset` (default 0°), with the same rotation direction as `gauge_angle`. Negative angles and reversed scales are supported. Both limits default to 0. With the engine off or no wheels, the needle smoothly returns to `tire_pressure_offset`. After loading, the reading follows the restored wheel state. When migrating, remove `gauge` and `gauge_angle` from this section and use the settings above instead.
 
 ### Driver steering animation
 
@@ -300,7 +385,9 @@ In the vehicle section of `vehicles.ltx`:
 personal_weapon_restrict_driver_controls = true
 ```
 
-Defaults to `true`, including when omitted. While the driver holds an allowed personal weapon, throttle, brake/reverse and handbrake remain available, but steering (including tracked pivots), manual gear changes, engine toggling, nitro, horn and vehicle lights are blocked. Drawing the weapon cancels held steering, nitro, horn and manual gear hold without releasing either pedal. Automatic transmission continues to work. Weapon controls, looking, cameras, night vision and exiting remain available. Holstering restores access to controls without automatically restoring cancelled commands. Passengers and existing turret driving rules are unchanged. Set `false` to allow simultaneous driving and personal weapon use. This setting does not itself grant weapon access; existing personal weapon permissions still apply.
+Defaults to `true`. With an allowed personal weapon drawn, the driver can use throttle, brake/reverse and the handbrake. Steering (including tracked pivots), manual shifting, engine toggling, nitro, horn and vehicle lights are blocked. Drawing the weapon cancels held steering, nitro, horn and manual gear hold without releasing the pedals. Looking, cameras, night vision and exiting remain available. Cancelled commands must be pressed again after holstering. Set `false` to lift these restrictions for personal weapons. Weapon permissions are configured separately.
+
+In the updated `develop` version, **automatic shifting pauses** while a personal weapon is active or an item HUD animation is visible, regardless of this key. An item animation such as using a medkit in Gunslinger hides the hands on the steering wheel. Driving restrictions apply for the duration of the animation even with `false`, with pedals and handbrake still available. On a turret, item use keeps its timing and effects while suppressing the item animation and associated camera effects.
 
 ### Emission and psi storm shelter
 
@@ -385,9 +472,6 @@ body_deformation_glass_limit = 0
 - Saves hold up to eight dents per vehicle. Nearby impacts in the same direction merge. Repairing a car from 60% to 80% health halves the depth of every dent. Full repair restores the original shape.
 
 #### Obstacle-shaped impact dents
-
-> [!WARNING]
-> The additions below are currently local engine changes and have not been published. They require post-build validation.
 
 - With `body_deformation_factor > 0` in R4, impact strength controls dent depth while the obstacle surface controls its shape. Supported surfaces include solid level triangles and physical boxes, cylinders and spheres, including adjacent parts of compound collision shapes. When two cars collide, each receives its own dent without changing damage calculation.
 - Repeated impacts first compress protruding parts of the already damaged model. The surface between vertices of long bumper polygons also counts. Each event applies one dent regardless of contact count. Physical shapes and handling stay unchanged.

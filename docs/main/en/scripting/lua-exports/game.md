@@ -15,6 +15,8 @@ This section lists level, object, action, equipment, and gameplay event registra
 | `sim.net_find(id)` | Looks up an already registered level object by numeric ID. Returns a `game_object` or `nil`. |
 | `obj:cast_Car()` | Returns a `CCar` for a car, or `nil`. |
 | `car:add_fuel(amount)` | Adds a positive amount of fuel up to tank capacity and returns the amount actually added. |
+| `obj:get_car_battery_charge()` | `develop` · [Battery charge](../../gameplay/general/vehicle-lua.md) from 0 to 1, or −1 for other objects. |
+| `obj:set_car_battery_charge(value)` | `develop` · [Set battery charge](../../gameplay/general/vehicle-lua.md) from 0 to 1. Returns `true` on success. |
 | `obj:get_bone_id_by_name(name)` | Returns a bone ID or `65535`. Check the result before using it as an ID. |
 | `obj:bone_direction(id_or_name)` | Returns a world-space `vector` for the bone’s local Z axis. The object needs a skeletal model. |
 | `obj:cast_Artefact()` | Returns a `CArtefact` or `nil`. |

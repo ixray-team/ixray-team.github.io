@@ -15,6 +15,8 @@
 | `sim.net_find(id)` | Ищет уже зарегистрированный объект уровня по числовому ID. Возвращает `game_object` или `nil`. |
 | `obj:cast_Car()` | Возвращает `CCar` для машины или `nil`. |
 | `car:add_fuel(amount)` | Добавляет положительное количество топлива до ёмкости бака. Возвращает фактически добавленное количество. |
+| `obj:get_car_battery_charge()` | `develop` · [Заряд АКБ](../../gameplay/general/vehicle-lua.md) от 0 до 1, у других объектов −1. |
+| `obj:set_car_battery_charge(value)` | `develop` · [Установить заряд АКБ](../../gameplay/general/vehicle-lua.md) от 0 до 1. Возвращает `true` при успехе. |
 | `obj:get_bone_id_by_name(name)` | Возвращает ID кости или `65535`. Для вызовов по ID сначала проверьте результат. |
 | `obj:bone_direction(id_or_name)` | Возвращает `vector` с направлением локальной оси Z выбранной кости в мировых координатах. У объекта должна быть скелетная модель. |
 | `obj:cast_Artefact()` | Возвращает `CArtefact` или `nil`. |
